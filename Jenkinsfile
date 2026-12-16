@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -22,7 +23,8 @@ pipeline {
 
         stage('Trivy Dependency Scan') {
             steps {
-               bat '"C:\\Users\\ANNAPOORNESHWARI\\AppData\\Local\\Microsoft\\WinGet\\Packages\\AquaSecurity.Trivy_Microsoft.Winget.Source_8wekyb3d8bbwe\\trivy.exe" fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 .'
+                bat '"C:\\Users\\ANNAPOORNESHWARI\\AppData\\Local\\Microsoft\\WinGet\\Packages\\AquaSecurity.Trivy_Microsoft.Winget.Source_8wekyb3d8bbwe\\trivy.exe" fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 .'
+            }
         }
 
         stage('Docker Build') {
@@ -31,5 +33,4 @@ pipeline {
             }
         }
     }
-}
 }
