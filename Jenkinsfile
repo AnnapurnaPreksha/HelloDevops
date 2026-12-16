@@ -32,5 +32,22 @@ pipeline {
                 bat 'docker build -t hello-devops:v1 .'
             }
         }
+
+        stage('Docker Run') {
+            steps {
+                script {
+                    def status = bat(
+                        returnStatus: true,
+                        script: 'docker rm -f hello-devops-container'
+                    )
+
+                    if (status != 0) {
+                        echo 'No existing container to remove.'
+                    }
+
+                    bat 'docker run -d --name hello-devops-container -p 3000:3000 hello-devops:v1'
+                }
+            }
+        }
     }
 }
